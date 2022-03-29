@@ -1,0 +1,58 @@
+.home-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.Logo {
+    width: 290px;
+}
+
+.input-container {
+    border: 2px solid rgb(6, 142, 160);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-top: -20px;
+}
+
+.url-input {
+    border: none;
+    padding-left: 20px;
+    width: 470px;
+    height: 50px;
+    font-size: 20px;
+}
+
+.url-submit-button {
+    margin: 10px;
+    width: 110px;
+    height: 45px;
+    border: none;
+    background-color: rgb(14, 174, 196);
+    border-radius: 5px;
+    color: white;
+    font-weight: 700;
+    transition: 0.2s ease-in-out;
+}
+
+.url-submit-button:hover {
+    background-color: rgb(12, 152, 170);
+    transform: translateY(0.5px);
+    cursor: pointer;
+}
+
+.note {
+    color: rgb(85, 85, 85);
+    display: none;
+}
+
+.show {
+    display: inline-block;
+}
+
+textarea:focus, input:focus{
+    outline: none;
+}

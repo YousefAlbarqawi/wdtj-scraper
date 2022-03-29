@@ -1,1 +1,21 @@
 <%- include("./baseHtml.ejs")  %> 
+
+<script src="../js/home.js" defer></script>
+
+
+<div class="home-container">
+    <img src="../imgs/WDTJ Scraper logo.png" alt="WDTJ scraper logo" class="Logo">
+    
+        <form action="/data/response" method="post">
+            <div class="input-container">
+                <input class="url-input" type="text" name="inputData">
+                <button class="url-submit-button">Send data</button>
+            </div>
+            <p class="note">*Note: if your url not working try un checking json format checkbox*</p>
+            <label for="checkbox-toggle">JSON format?</label>
+            <input type="checkbox" id="checkbox-toggle" name="isJSON" value="isJSON">
+        </form>
+</div>
+
+
+

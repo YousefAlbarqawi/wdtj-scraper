@@ -28,6 +28,7 @@
    /* LOGO */
    .logo {
     font-size: 32px;
+    color: rgb(13, 152, 170);
    }
    /* NAVBAR MENU */
    .menu {
@@ -36,7 +37,7 @@
     font-size: 18px;
    }
    .menu li:hover {
-    background-color: #161616;
+    background-color: rgb(18, 175, 196);
     border-radius: 5px;
     transition: 0.3s ease;
    }
@@ -68,12 +69,12 @@
     text-align: center;
    }
    .dropdown li:hover {
-    background-color: #181818;
+    background-color: rgb(18, 175, 196);
    }
    .services:hover .dropdown {
     display: block;
    }
-   input[type=checkbox]{
+   .navbar input[type=checkbox]{
     display: none;
    } 
    /*HAMBURGER MENU*/
@@ -81,9 +82,10 @@
     display: none;
     font-size: 24px;
     user-select: none;
+    cursor: pointer;
    }
    /* APPLYING MEDIA QUERIES */
-   @media (max-width: 768px) {
+   @media (max-width: 833px) {
    .menu { 
     display:none;
     position: absolute;
@@ -96,7 +98,7 @@
    }
    .menu li:hover {
     display: inline-block;
-    background-color:#4c9e9e;
+    background-color:rgb(18, 175, 196);
     transition: 0.3s ease;
    }
    .menu li + li {
@@ -114,6 +116,6 @@
     transform: translateX(35%);
    }
    .dropdown li:hover {
-    background-color: #4c9e9e;
+    background-color: rgb(18, 175, 196);
    }
    }

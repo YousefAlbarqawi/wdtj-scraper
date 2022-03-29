@@ -18,11 +18,33 @@ app.get("/", (req, res) => {
    res.render("home")
 })
 
+app.post("/data/response", async (req, res) => {
+   try {
+      const {inputData, isJSON} = req.body 
+      const response = await request(`${base_url}&url=${inputData}`)     
+      if(isJSON) {
+         res.json(JSON.parse(response))
+      } else {
+         res.json(response)
+      }              
+   } catch(err) {
+      console.log(err)
+   }
+})
+
+app.get("/get/response", async (req, res) => {
+   try {
+      const { url } = req.query
+      const response = await request(`${base_url}&url=${url}`)
+      console.log(response)                   
+      res.json(JSON.parse(response))
+   } catch(err) {
+      console.log(err)
+   }
+})
+
 const port = process.env.PORT || 3000
 
 app.listen(port, () => {
    console.log(`working on port ${port}`)                             
 })
-
-// const response = await request(`${base_url}&url=https://www.amazon.com/dp/B08N5KWB9H/`)                    
-//       res.json(JSON.parse(response))
