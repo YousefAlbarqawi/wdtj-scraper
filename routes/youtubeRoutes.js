@@ -57,4 +57,54 @@ router.post("/youtube/videoid/comments/response", async (req, res, next) => {
     }
 })
 
+router.get("/api/youtube/channelid", async (req, res, next) => {
+    try {
+        const { channelId } = req.query;
+        const response = await request(`https://youtube.googleapis.com/youtube/v3/channels?part=snippet%2CcontentDetails%2Cstatistics&id=${channelId}&key=${process.env.YOUTUBE_API_KEY}`)
+        res.json(JSON.parse(response))
+    } catch(err){
+        next(err)
+    } 
+})
+
+router.get("/api/youtube/channelid/playlists", async (req, res, next) => {
+    try {
+        const { channelId } = req.query;
+        const response = await request(`https://youtube.googleapis.com/youtube/v3/playlists?part=snippet%2CcontentDetails&channelId=${channelId}&maxResults=25&key=${process.env.YOUTUBE_API_KEY}`)
+        res.json(JSON.parse(response))
+    } catch(err){
+        next(err)
+    }
+})
+
+router.get("/api/youtube/channelid/activites", async (req, res, next) => {
+    try {
+        const { channelId } = req.query;
+        const response = await request(`https://youtube.googleapis.com/youtube/v3/activities?part=snippet%2CcontentDetails&channelId=${channelId}&maxResults=25&key=${process.env.YOUTUBE_API_KEY}`)
+        res.json(JSON.parse(response))
+    } catch(err){
+        next(err)
+    }
+})
+
+router.get("/api/youtube/videoid", async (req, res, next) => {
+    try {
+        const { videoId } = req.query;
+        const response = await request(`https://youtube.googleapis.com/youtube/v3/videos?part=snippet%2CcontentDetails%2Cstatistics&id=${videoId}&key=${process.env.YOUTUBE_API_KEY}`)
+        res.json(JSON.parse(response))
+    } catch(err){
+        next(err)
+    }
+})
+
+router.get("/api/youtube/videoid/comments", async (req, res, next) => {
+    try {
+        const { videoId } = req.query;
+        const response = await request(`https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet%2Creplies&videoId=${videoId}&key=${process.env.YOUTUBE_API_KEY}`)
+        res.json(JSON.parse(response))
+    } catch(err){
+        next(err)
+    }
+})
+
 module.exports = router;

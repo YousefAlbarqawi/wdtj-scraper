@@ -7,7 +7,6 @@
 
 .Logo {
     width: 290px;
-    
 }
 
 .input-container {
@@ -53,6 +52,7 @@
 .icons-container {
     display: flex;
     justify-content: center;
+    align-items:center;
     margin-top: 80px;
 }
 
@@ -60,6 +60,94 @@
     display: block;
 }
 
+.fa {
+    margin-right: 10px;
+}
+
+.label {
+    font-size: 25px; 
+    color: rgb(73, 73, 73); 
+    display: inline-block;
+}
+
+.home-about {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 100px;
+}
+
+.home-about-header {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+.home-about-body {
+    text-align: justify;
+    width: 60%;
+}
+
+.block {
+    display: block;
+}
+
 textarea:focus, input:focus{
     outline: none;
+}
+
+@media (max-width: 689px) {
+    .url-input {
+        width: 310px;
+        height: 30px;
+    }
+    .home-about-header {
+        font-size: 20px;
+    }
+    .home-about-body {
+        width: 85%;
+    }
+}
+
+@media (max-width: 489px) {
+    .url-input {
+        width: 250px;
+        height: 30px;
+    }
+    .url-submit-button {
+        width: 85px;
+        height: 35px;
+        font-weight: 500;
+    }
+    .Logo {
+        width: 240px;
+    }
+    .label {
+        font-size: 19px;
+    }
+    .home-about-header {
+        font-size: 17px;
+    }.home-about-body {
+        width: 91%;
+    }
+}
+
+@media (max-width: 416px) {
+    .url-input {
+        width: 200px;
+        height: 30px;
+    }
+    .url-submit-button {
+        width: 85px;
+        height: 35px;
+        font-weight: 500;
+    }
+    .home-about-header {
+        font-size: 14px;
+        font-weight: 600;
+    }
 }

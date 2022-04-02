@@ -2,14 +2,16 @@ const express = require("express")
 const app = express()
 const path = require("path")
 const request = require("request-promise")
-require('dotenv').config();
+
 
 const youtubeRoutes = require("./routes/youtubeRoutes.js")
+const redditRoutes = require("./routes/redditRoutes.js")
+const twitterRoutes = require("./routes/twitterRoutes.js")
+const amazonRoutes = require("./routes/amazonRoutes.js")
 const homeRoutes = require("./routes/homeRoutes.js")
 
 const ExpressError = require("./utils/ExpressError.js")
 
-const base_url = `http://api.scraperapi.com?api_key=${process.env.API_KEY}&autoparse=true`
 
 app.set("view engine", "ejs")
 app.set("views", path.join(__dirname, "/views"))
@@ -19,12 +21,14 @@ app.use(express.urlencoded({extended: false}))
 app.use(express.json())
 
 app.use("/", youtubeRoutes)
+app.use("/", redditRoutes)
+app.use("/", twitterRoutes)
+app.use("/", amazonRoutes)
 app.use("/", homeRoutes)
 
 app.get("/test", async (req, res) => {
-   const response = await request(`https://youtube.googleapis.com/youtube/v3/videos?part=snippet%2CcontentDetails%2Cstatistics&id=A1kzr5ldsbU&key=AIzaSyDMzvrCiqnCdIgnS0paGPqz-Br8kLR2MGA`)
-   const parsedResponse = JSON.parse(response)
-   res.json(parsedResponse)
+   const response = request("https://api.linkedin.com/v1/people/yousef-alkhatib-6577a8234/111?format=json")
+   res.json(response)
 })
 
 app.get("*", (req, res, next) => {
