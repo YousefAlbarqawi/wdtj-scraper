@@ -32,7 +32,7 @@ app.get("/test", async (req, res) => {
 })
 
 app.get("*", (req, res, next) => {
-   next(new ExpressError("no such route sorry 404", 404))
+   next(new ExpressError("no such route sorry", 404))
 })
 
 app.use((err, req, res, next) => {
