@@ -1,110 +1,52 @@
-const express = require("express");
+const express = require("express")
 const router = express.Router()
-const request = require("request-promise")
-require('dotenv').config();
+const { buildUrl, getJSON } = require("../utils/http.js")
+const ExpressError = require("../utils/ExpressError.js")
+
+const YOUTUBE = "https://youtube.googleapis.com/youtube/v3"
+
+function youtube(resource, params) {
+    for (const value of Object.values(params)) {
+        if (!value) throw new ExpressError("Missing a required value", 400)
+    }
+    return getJSON(buildUrl(`${YOUTUBE}/${resource}`, { ...params, key: process.env.YOUTUBE_API_KEY }))
+}
+
+const channel = (id) => youtube("channels", { part: "snippet,contentDetails,statistics", id })
+const playlists = (channelId) => youtube("playlists", { part: "snippet,contentDetails", channelId, maxResults: "25" })
+const activities = (channelId) => youtube("activities", { part: "snippet,contentDetails", channelId, maxResults: "25" })
+const video = (id) => youtube("videos", { part: "snippet,contentDetails,statistics", id })
+const comments = (videoId) => youtube("commentThreads", { part: "snippet,replies", videoId })
+
+// Each lookup is exposed twice: a POST for the form page and a GET for the API.
+const lookups = [
+    { form: "/youtube/channelid/response", api: "/api/youtube/channelid", field: "youtubeChannelId", param: "channelId", run: channel },
+    { form: "/youtube/channelid/playlists/response", api: "/api/youtube/channelid/playlists", field: "youtubeChannelId", param: "channelId", run: playlists },
+    { form: "/youtube/channelid/activities/response", api: "/api/youtube/channelid/activites", field: "youtubeChannelId", param: "channelId", run: activities },
+    { form: "/youtube/videoid/response", api: "/api/youtube/videoid", field: "youtubeVideoId", param: "videoId", run: video },
+    { form: "/youtube/videoid/comments/response", api: "/api/youtube/videoid/comments", field: "youtubeVideoId", param: "videoId", run: comments },
+]
 
 router.get("/youtube", (req, res) => {
     res.render("youtube")
- })
-
-router.post("/youtube/channelid/response", async (req, res, next) => {
-    try {
-        const { youtubeChannelId } = req.body;
-        const response = await request(`https://youtube.googleapis.com/youtube/v3/channels?part=snippet%2CcontentDetails%2Cstatistics&id=${youtubeChannelId}&key=${process.env.YOUTUBE_API_KEY}`)
-        res.json(JSON.parse(response))
-    } catch(err){
-        next(err)
-    }  
 })
 
-router.post("/youtube/channelid/playlists/response", async (req, res, next) => {
-    try {
-        const { youtubeChannelId } = req.body;
-        const response = await request(`https://youtube.googleapis.com/youtube/v3/playlists?part=snippet%2CcontentDetails&channelId=${youtubeChannelId}&maxResults=25&key=${process.env.YOUTUBE_API_KEY}`)
-        res.json(JSON.parse(response))
-    } catch(err){
-        next(err)
-    }
-})
+for (const { form, api, field, param, run } of lookups) {
+    router.post(form, async (req, res, next) => {
+        try {
+            res.json(await run(req.body[field]))
+        } catch (err) {
+            next(err)
+        }
+    })
 
-router.post("/youtube/channelid/activities/response", async (req, res, next) => {
-    try {
-        const { youtubeChannelId } = req.body;
-        const response = await request(`https://youtube.googleapis.com/youtube/v3/activities?part=snippet%2CcontentDetails&channelId=${youtubeChannelId}&maxResults=25&key=${process.env.YOUTUBE_API_KEY}`)
-        res.json(JSON.parse(response))
-    } catch(err){
-        next(err)
-    }
-})
+    router.get(api, async (req, res, next) => {
+        try {
+            res.json(await run(req.query[param]))
+        } catch (err) {
+            next(err)
+        }
+    })
+}
 
-router.post("/youtube/videoid/response", async (req, res, next) => {
-    try {
-        const { youtubeVideoId } = req.body;
-        const response = await request(`https://youtube.googleapis.com/youtube/v3/videos?part=snippet%2CcontentDetails%2Cstatistics&id=${youtubeVideoId}&key=${process.env.YOUTUBE_API_KEY}`)
-        res.json(JSON.parse(response))
-    } catch(err){
-        next(err)
-    }
-})
-
-router.post("/youtube/videoid/comments/response", async (req, res, next) => {
-    try {
-        const { youtubeVideoId } = req.body;
-        const response = await request(`https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet%2Creplies&videoId=${youtubeVideoId}&key=${process.env.YOUTUBE_API_KEY}`)
-        res.json(JSON.parse(response))
-    } catch(err){
-        next(err)
-    }
-})
-
-router.get("/api/youtube/channelid", async (req, res, next) => {
-    try {
-        const { channelId } = req.query;
-        const response = await request(`https://youtube.googleapis.com/youtube/v3/channels?part=snippet%2CcontentDetails%2Cstatistics&id=${channelId}&key=${process.env.YOUTUBE_API_KEY}`)
-        res.json(JSON.parse(response))
-    } catch(err){
-        next(err)
-    } 
-})
-
-router.get("/api/youtube/channelid/playlists", async (req, res, next) => {
-    try {
-        const { channelId } = req.query;
-        const response = await request(`https://youtube.googleapis.com/youtube/v3/playlists?part=snippet%2CcontentDetails&channelId=${channelId}&maxResults=25&key=${process.env.YOUTUBE_API_KEY}`)
-        res.json(JSON.parse(response))
-    } catch(err){
-        next(err)
-    }
-})
-
-router.get("/api/youtube/channelid/activites", async (req, res, next) => {
-    try {
-        const { channelId } = req.query;
-        const response = await request(`https://youtube.googleapis.com/youtube/v3/activities?part=snippet%2CcontentDetails&channelId=${channelId}&maxResults=25&key=${process.env.YOUTUBE_API_KEY}`)
-        res.json(JSON.parse(response))
-    } catch(err){
-        next(err)
-    }
-})
-
-router.get("/api/youtube/videoid", async (req, res, next) => {
-    try {
-        const { videoId } = req.query;
-        const response = await request(`https://youtube.googleapis.com/youtube/v3/videos?part=snippet%2CcontentDetails%2Cstatistics&id=${videoId}&key=${process.env.YOUTUBE_API_KEY}`)
-        res.json(JSON.parse(response))
-    } catch(err){
-        next(err)
-    }
-})
-
-router.get("/api/youtube/videoid/comments", async (req, res, next) => {
-    try {
-        const { videoId } = req.query;
-        const response = await request(`https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet%2Creplies&videoId=${videoId}&key=${process.env.YOUTUBE_API_KEY}`)
-        res.json(JSON.parse(response))
-    } catch(err){
-        next(err)
-    }
-})
-
-module.exports = router;
+module.exports = router

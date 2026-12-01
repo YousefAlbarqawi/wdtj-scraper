@@ -1,7 +1,7 @@
 const express = require("express")
 const app = express()
 const path = require("path")
-const request = require("request-promise")
+require("dotenv").config()
 
 
 const youtubeRoutes = require("./routes/youtubeRoutes.js")
@@ -26,17 +26,13 @@ app.use("/", twitterRoutes)
 app.use("/", amazonRoutes)
 app.use("/", homeRoutes)
 
-app.get("/test", async (req, res) => {
-   const response = request("https://api.linkedin.com/v1/people/yousef-alkhatib-6577a8234/111?format=json")
-   res.json(response)
-})
-
 app.get("*", (req, res, next) => {
    next(new ExpressError("no such route sorry", 404))
 })
 
 app.use((err, req, res, next) => {
-   const {message, status} = err
+   const status = err.status || 500
+   const message = err.message || "Something went wrong"
    res.status(status).render("error", {message, err})
 })
 
